@@ -1,0 +1,693 @@
+{
+  "generatedAt": "2026-11-26T08:52:48.946Z",
+  "previewAudit": {
+    "url": "http://127.0.0.1:8765/",
+    "label": "web-opt",
+    "viewports": {
+      "1440x900": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "overflowX": false,
+        "targets": [
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "input-shell account-shell",
+            "text": "",
+            "w": 315.47,
+            "h": 36,
+            "x": 536,
+            "y": 411.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "accountInput",
+            "cls": "text-input",
+            "text": "帳號",
+            "w": 313.47,
+            "h": 34,
+            "x": 537,
+            "y": 412.88,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "save-check",
+            "text": "儲存",
+            "w": 44.53,
+            "h": 36,
+            "x": 859.47,
+            "y": 411.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "input-shell",
+            "text": "",
+            "w": 315.47,
+            "h": 36,
+            "x": 536,
+            "y": 463.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "passwordInput",
+            "cls": "text-input",
+            "text": "密碼",
+            "w": 313.47,
+            "h": 34,
+            "x": 537,
+            "y": 464.88,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "eyeToggle",
+            "cls": "eye-toggle",
+            "text": "切換顯示密碼",
+            "w": 16,
+            "h": 16,
+            "x": 825.47,
+            "y": 473.88,
+            "fontSize": "13.3333px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "save-check",
+            "text": "儲存",
+            "w": 44.53,
+            "h": 36,
+            "x": 859.47,
+            "y": 463.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "submitBtn",
+            "cls": "login-submit",
+            "text": "會員登入",
+            "w": 316.47,
+            "h": 31,
+            "x": 561.77,
+            "y": 515.88,
+            "fontSize": "18px",
+            "bg": "rgba(56, 166, 136, 0.6)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "mobileSwitchBtn",
+            "cls": "mobile-switch",
+            "text": "切換至手機版",
+            "w": 111.81,
+            "h": 19.25,
+            "x": 588.09,
+            "y": 579.25,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(204, 204, 204)",
+            "pass44": false
+          },
+          {
+            "tag": "select",
+            "id": "langSelect",
+            "cls": "lang-select",
+            "text": "繁體中文\n简体中文\nEnglish",
+            "w": 118,
+            "h": 26,
+            "x": 732.91,
+            "y": 575.88,
+            "fontSize": "13.3333px",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          }
+        ],
+        "under44Count": 10
+      },
+      "1280x800": {
+        "scrollW": 1280,
+        "clientW": 1280,
+        "overflowX": false,
+        "targets": [
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "input-shell account-shell",
+            "text": "",
+            "w": 315.47,
+            "h": 36,
+            "x": 456,
+            "y": 361.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "accountInput",
+            "cls": "text-input",
+            "text": "帳號",
+            "w": 313.47,
+            "h": 34,
+            "x": 457,
+            "y": 362.88,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "save-check",
+            "text": "儲存",
+            "w": 44.53,
+            "h": 36,
+            "x": 779.47,
+            "y": 361.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "input-shell",
+            "text": "",
+            "w": 315.47,
+            "h": 36,
+            "x": 456,
+            "y": 413.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "passwordInput",
+            "cls": "text-input",
+            "text": "密碼",
+            "w": 313.47,
+            "h": 34,
+            "x": 457,
+            "y": 414.88,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "eyeToggle",
+            "cls": "eye-toggle",
+            "text": "切換顯示密碼",
+            "w": 16,
+            "h": 16,
+            "x": 745.47,
+            "y": 423.88,
+            "fontSize": "13.3333px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "save-check",
+            "text": "儲存",
+            "w": 44.53,
+            "h": 36,
+            "x": 779.47,
+            "y": 413.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "submitBtn",
+            "cls": "login-submit",
+            "text": "會員登入",
+            "w": 316.47,
+            "h": 31,
+            "x": 481.77,
+            "y": 465.88,
+            "fontSize": "18px",
+            "bg": "rgba(56, 166, 136, 0.6)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "mobileSwitchBtn",
+            "cls": "mobile-switch",
+            "text": "切換至手機版",
+            "w": 111.81,
+            "h": 19.25,
+            "x": 508.09,
+            "y": 529.25,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(204, 204, 204)",
+            "pass44": false
+          },
+          {
+            "tag": "select",
+            "id": "langSelect",
+            "cls": "lang-select",
+            "text": "繁體中文\n简体中文\nEnglish",
+            "w": 118,
+            "h": 26,
+            "x": 652.91,
+            "y": 525.88,
+            "fontSize": "13.3333px",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          }
+        ],
+        "under44Count": 10
+      },
+      "393x852": {
+        "scrollW": 393,
+        "clientW": 393,
+        "overflowX": false,
+        "targets": [
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "input-shell account-shell",
+            "text": "",
+            "w": 284.47,
+            "h": 36,
+            "x": 28,
+            "y": 387.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "accountInput",
+            "cls": "text-input",
+            "text": "帳號",
+            "w": 282.47,
+            "h": 34,
+            "x": 29,
+            "y": 388.88,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "save-check",
+            "text": "儲存",
+            "w": 44.53,
+            "h": 36,
+            "x": 320.47,
+            "y": 387.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "input-shell",
+            "text": "",
+            "w": 284.47,
+            "h": 36,
+            "x": 28,
+            "y": 439.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "passwordInput",
+            "cls": "text-input",
+            "text": "密碼",
+            "w": 282.47,
+            "h": 34,
+            "x": 29,
+            "y": 440.88,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "eyeToggle",
+            "cls": "eye-toggle",
+            "text": "切換顯示密碼",
+            "w": 16,
+            "h": 16,
+            "x": 286.47,
+            "y": 449.88,
+            "fontSize": "13.3333px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "save-check",
+            "text": "儲存",
+            "w": 44.53,
+            "h": 36,
+            "x": 320.47,
+            "y": 439.88,
+            "fontSize": "16px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "submitBtn",
+            "cls": "login-submit",
+            "text": "會員登入",
+            "w": 316.47,
+            "h": 31,
+            "x": 38.27,
+            "y": 491.88,
+            "fontSize": "18px",
+            "bg": "rgba(56, 166, 136, 0.6)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "mobileSwitchBtn",
+            "cls": "mobile-switch",
+            "text": "切換至手機版",
+            "w": 111.81,
+            "h": 19.25,
+            "x": 64.59,
+            "y": 555.25,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(204, 204, 204)",
+            "pass44": false
+          },
+          {
+            "tag": "select",
+            "id": "langSelect",
+            "cls": "lang-select",
+            "text": "繁體中文\n简体中文\nEnglish",
+            "w": 118,
+            "h": 26,
+            "x": 209.41,
+            "y": 551.88,
+            "fontSize": "13.3333px",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          }
+        ],
+        "under44Count": 10
+      }
+    },
+    "axe": {
+      "violationCount": 0,
+      "passCount": 22,
+      "incompleteCount": 0,
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  "liveAudit": {
+    "url": "https://supers168.com/#/Login",
+    "label": "live-site",
+    "viewports": {
+      "1440x900": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "overflowX": false,
+        "targets": [
+          {
+            "tag": "input",
+            "id": "",
+            "cls": "text-input",
+            "text": "帳號",
+            "w": 323.44,
+            "h": 36,
+            "x": 536,
+            "y": 412.03,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0.8)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "login-account-save",
+            "cls": "save",
+            "text": "",
+            "w": 16,
+            "h": 13,
+            "x": 859.44,
+            "y": 435.03,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "",
+            "cls": "text-input",
+            "text": "密碼",
+            "w": 323.44,
+            "h": 36,
+            "x": 536,
+            "y": 464.03,
+            "fontSize": "18px",
+            "bg": "rgba(0, 0, 0, 0.4)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "login-password-save",
+            "cls": "save",
+            "text": "",
+            "w": 16,
+            "h": 13,
+            "x": 859.44,
+            "y": 487.03,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          },
+          {
+            "tag": "button",
+            "id": "",
+            "cls": "login-submit",
+            "text": "會員登入",
+            "w": 316.47,
+            "h": 30.69,
+            "x": 561.77,
+            "y": 516.03,
+            "fontSize": "18px",
+            "bg": "rgba(56, 166, 136, 0.6)",
+            "color": "rgb(255, 255, 255)",
+            "pass44": false
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "mobile-mode",
+            "text": "切換至手機版",
+            "w": 111.97,
+            "h": 19.25,
+            "x": 588.02,
+            "y": 579.09,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(204, 204, 204)",
+            "pass44": false
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "el-select langs el-select--mini",
+            "text": "",
+            "w": 120,
+            "h": 28,
+            "x": 731.98,
+            "y": 574.72,
+            "fontSize": "15px",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(0, 0, 0)",
+            "pass44": false
+          },
+          {
+            "tag": "input",
+            "id": "",
+            "cls": "el-input__inner",
+            "text": "請選擇",
+            "w": 120,
+            "h": 28,
+            "x": 731.98,
+            "y": 574.72,
+            "fontSize": "15px",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(96, 98, 102)",
+            "pass44": false
+          }
+        ],
+        "under44Count": 8
+      }
+    },
+    "axe": {
+      "violationCount": 2,
+      "passCount": 12,
+      "incompleteCount": 2,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "nodes": [
+            {
+              "target": [
+                "label[for=\"login-account-save\"]"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.6 (foreground color: #cccccc, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "label[for=\"login-password-save\"]"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.6 (foreground color: #cccccc, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "button"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.89 (foreground color: #ffffff, background color: #87c9b8, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".mobile-mode"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.6 (foreground color: #cccccc, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".version"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.32 (foreground color: #aaaaaa, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+          "nodes": [
+            {
+              "target": [
+                ".login-logo"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                ".input-line:nth-child(1) > .input-group:nth-child(1) > .input-icon"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                ".input-line:nth-child(2) > .input-group:nth-child(1) > .input-icon"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                ".mobile-icon"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 1
+        },
+        {
+          "id": "video-caption",
+          "impact": "critical",
+          "help": "<video> elements must have captions",
+          "nodeCount": 1
+        }
+      ]
+    }
+  },
+  "pixelDiff": {
+    "figmaOptVsWebOpt1440": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "diffPixels": 5646,
+      "diffPercentage": 0.44
+    },
+    "figmaLiveVsWebOpt1440": {
+      "width": 1440,
+      "height": 900,
+      "totalPixels": 1296000,
+      "diffPixels": 7519,
+      "diffPercentage": 0.58
+    }
+  }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 5 純視覺 Design QA 報告 — SUPER 登入頁（Figma vs 預覽網頁）</title>
+  <style>
+    :root {
+      --bg: #f3f6f6;
+      --card: #ffffff;
+      --border: #d9e2e1;
+      --text: #1c2624;
+      --muted: #5a6966;
+      --teal: #1d7a63;
+      --teal-bg: #e5f5f0;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 24px 64px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1400px; margin: 0 auto; }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 { font-size: 21px; color: #111d1b; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    code {
+      background: #edf2f1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { font-size: 17px; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill.ok { background: var(--teal-bg); color: var(--teal); }
+    .pill.drift { background: var(--amber-bg); color: var(--amber); }
+    .pill.info { background: var(--blue-bg); color: var(--blue); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .shot-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111615;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-head {
+      background: #eef3f2;
+      color: #212c2a;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .shot-img {
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 260px;
+    }
+    .shot-img img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef3f2; font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcfc; }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--teal);
+      background: var(--teal-bg);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Step 5 · 純視覺＆排版 Design QA 報告（不含無障礙與熱區檢測）</h1>
+        <p class="sub">檢測項目：<strong>視覺像素回歸（Pixel Diff）</strong> ＋ <strong>三斷點 RWD 溢位檢查</strong> ＋ <strong>元件對齊與資源載入</strong>｜對象：Figma <code>7385:42</code> × 預覽網頁 <code>http://127.0.0.1:8765/</code></p>
+      </div>
+      <div>
+        <span class="pill ok">像素還原度 99.56%</span>
+        <span class="pill ok">三斷點對齊全數 Pass</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">99.56%</div>
+        <div class="kpi-lbl">Figma 優化版 vs 預覽網頁像素一致率（差異僅 0.44%）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0 px</div>
+        <div class="kpi-lbl">三斷點「儲存」與輸入框 Icon 垂直置中偏移</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0 處</div>
+        <div class="kpi-lbl">1440 / 1280 / 393 橫向捲軸與元件裁切</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">9 / 9</div>
+        <div class="kpi-lbl">靜態圖片與 SVG 資產載入成功（0 破圖 / 0 404）</div>
+      </div>
+    </section>
+
+    <!-- Section 1: 3-Column Pixel Diff -->
+    <section class="card">
+      <div class="card-head">
+        <h2>① 三欄視覺回歸比對（Figma AI 優化版 <code>7385:42</code> vs 預覽網頁 <code>1440×900</code>）</h2>
+        <div>
+          <span class="pill ok">Pixel Diff: 0.44%（達標通過）</span>
+          <span class="pill info">門檻建議：&lt; 2% 通過</span>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="shot-box">
+          <div class="shot-head"><span>① Figma 設計稿 (7385:42)</span><span>1440×900</span></div>
+          <div class="shot-img"><img src="./assets/figma-opt-1440.png" alt="Figma 7385:42" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>② 預覽網頁實測截圖</span><span>1440×900</span></div>
+          <div class="shot-img"><img src="./assets/visual-qa-1440x900.png" alt="Web Preview 1440x900" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>③ 像素差異疊圖（Pixelmatch + 紅框）</span><span>0.44% 差異</span></div>
+          <div class="shot-img"><img src="./assets/bbox-diff-opt-1440.png" alt="Diff Overlay" /></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>AI 視覺判讀（<code>Acceptable</code>）：</strong> <code>pixelmatch</code> 實測 1,296,000 像素中僅 5,646 像素（<strong>0.44%</strong>）有極微細差異，皆為跨平台字型渲染抗鋸齒與圓角邊緣微差；毛玻璃卡片、<code>SUPER</code> Logo、輸入框、同心圓 Icon 與「儲存」勾選框位置完全吻合設計稿。
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Breakpoints -->
+    <section class="card">
+      <div class="card-head">
+        <h2>② 多斷點 RWD 排版實拍（<code>1440×900</code> / <code>1280×800</code> / <code>393×852</code>）</h2>
+        <span class="pill ok">三斷點無水平溢位、卡片居中無裁切</span>
+      </div>
+      <div class="grid-3">
+        <div class="shot-box">
+          <div class="shot-head"><span>Web 桌機 1440×900</span><span>卡片 400×295</span></div>
+          <div class="shot-img"><img src="./assets/visual-qa-1440x900.png" alt="1440x900" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>Laptop 筆電 1280×800</span><span>卡片 400×295</span></div>
+          <div class="shot-img"><img src="./assets/visual-qa-1280x800.png" alt="1280x800" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>H5 手機 393×852</span><span>卡片 369×295</span></div>
+          <div class="shot-img"><img src="./assets/visual-qa-393x852.png" alt="393x852" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Alignment & Visual QA Checklist -->
+    <section class="card">
+      <div class="card-head">
+        <h2>③ 元件對齊精度與視覺檢查表</h2>
+        <span class="pill ok">全數通過</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">檢查項目</th>
+            <th style="width:14%;">AI 分類</th>
+            <th style="width:32%;">實測數值（1440 / 1280 / 393）</th>
+            <th style="width:18%;">驗收結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>輸入框 ↔「儲存」勾選框對齊與間距</strong></td>
+            <td><span class="pill ok">Pass</span></td>
+            <td>帳號／密碼兩列皆為 <code>offsetY = 0px</code>（垂直置中），水平間距 <code>gapX = 8px</code>。</td>
+            <td><strong>通過（已修復線上跑位）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>輸入框左側圓形 Icon 同心圓置中</strong></td>
+            <td><span class="pill ok">Pass</span></td>
+            <td><code>28×28px</code> 圖示在 <code>36px</code> 膠囊內維持 <code>offsetY = 0px</code>，上下左邊距皆均等 <code>4px</code>。</td>
+            <td><strong>通過（已修復偏低問題）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>密碼眼睛圖示與斜線位置</strong></td>
+            <td><span class="pill ok">Pass</span></td>
+            <td>右側 <code>16×16px</code> 眼睛鈕 <code>offsetY = 0px</code>，斜線正切中心。</td>
+            <td><strong>通過</strong></td>
+          </tr>
+          <tr>
+            <td><strong>語系下拉選單單行顯示</strong></td>
+            <td><span class="pill ok">Pass</span></td>
+            <td><code>繁體中文</code> 單行高度 <code>26px</code> 無折行，僅顯示單一 SVG 下拉箭頭。</td>
+            <td><strong>通過</strong></td>
+          </tr>
+          <tr>
+            <td><strong>圖片／SVG 資源與斷點溢位</strong></td>
+            <td><span class="pill ok">Pass</span></td>
+            <td>三斷點皆 <code>9 / 9</code> 圖片載入正常（<code>0</code> 破圖）、<code>overflowX = false</code>。</td>
+            <td><strong>通過</strong></td>
+          </tr>
+          <tr>
+            <td><strong>線上站背景動態影片比對提醒</strong></td>
+            <td><span class="pill drift">Note</span></td>
+            <td>直接拿即時播放的 <code>worldcup2026.mp4</code> 站台比對會因影片影格產生假差異，建議持續以同靜態底圖做視覺回歸基準。</td>
+            <td><strong>流程備註</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

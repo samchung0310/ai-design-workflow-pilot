@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "source": "SPG 會員端 3.0 AI Design Workflow Pilot",
+    "targetPage": "#/Login (https://supers168.com/#/Login)",
+    "version": "2.4.9.12(20261125) - 20260713"
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "label": "正常預設狀態",
+      "account": "a117678",
+      "password": "••••••••",
+      "rememberAccount": true,
+      "rememberPassword": true,
+      "language": "繁體中文",
+      "statusType": "ready",
+      "message": "格式驗證與長帳號防溢位已啟用"
+    },
+    {
+      "id": "extreme_long",
+      "label": "極端長帳號與多語系測試",
+      "account": "super_vip_enterprise_test_account_20261126_overflow_check_001",
+      "password": "LongPassword!@#2026_ExtremeLengthTest_998877",
+      "rememberAccount": true,
+      "rememberPassword": false,
+      "language": "Tiếng Việt (極長語系選項名稱測試)",
+      "statusType": "info",
+      "message": "已觸發單行水平捲動與 ellipsis 防溢位保護，不壓迫右側「儲存」熱區"
+    },
+    {
+      "id": "empty_error",
+      "label": "空白送出攔截",
+      "account": "",
+      "password": "",
+      "rememberAccount": false,
+      "rememberPassword": false,
+      "language": "繁體中文",
+      "statusType": "error",
+      "message": "請輸入會員帳號與密碼（不可空白送出）"
+    },
+    {
+      "id": "locked_error",
+      "label": "異常狀態：帳號鎖定 / 連線逾時",
+      "account": "a117678_locked",
+      "password": "wrongpassword",
+      "rememberAccount": true,
+      "rememberPassword": false,
+      "language": "English",
+      "statusType": "error",
+      "message": "密碼連續錯誤已達上限（5/5），帳號暫時鎖定 15 分鐘，請聯繫線上客服。"
+    }
+  ]
+}

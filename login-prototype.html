@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPG 會員端 3.0 — 登入頁單點互動原型 (AI Pilot)</title>
+  <style>
+    :root {
+      --bg-deep: #0e1716;
+      --bg-mid: #182a26;
+      --card-glass: rgba(32, 42, 40, 0.86);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --input-bg: rgba(14, 18, 17, 0.72);
+      --input-border: #4f5e5b;
+      --primary-aa: #277d67;
+      --primary-hover: #1f6956;
+      --primary-live: rgba(56, 166, 136, 0.6);
+      --mint: #5ccbc0;
+      --text-white: #ffffff;
+      --text-muted: #c7d4d1;
+      --text-dim: #94a6a1;
+      --error: #f05252;
+      --font: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: #0a100f;
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Pilot Toolbar */
+    .pilot-bar {
+      background: #131c1a;
+      border-bottom: 1px solid rgba(92, 203, 192, 0.25);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+    .pilot-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mint);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pilot-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-group {
+      display: inline-flex;
+      background: #0b1110;
+      border: 1px solid #2b3a37;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .p-btn {
+      background: transparent;
+      color: #b4c4c0;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .p-btn.active {
+      background: var(--primary-aa);
+      color: #fff;
+      font-weight: 600;
+    }
+    .p-btn.warn.active {
+      background: #b91c1c;
+      color: #fff;
+    }
+
+    /* Stage */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: #080d0c;
+      overflow: auto;
+    }
+    .viewport-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 760px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 30% 20%, #1d3630 0%, #0e1716 55%, #070b0a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px 20px;
+      position: relative;
+      transition: width 0.25s ease, height 0.25s ease;
+      overflow: hidden;
+    }
+    .viewport-frame.vp-h5 { width: 393px; height: 852px; min-height: 852px; flex: none; }
+    .viewport-frame.vp-1280 { width: 1280px; height: 800px; min-height: 800px; flex: none; }
+    .viewport-frame.vp-1440 { width: 1440px; height: 900px; min-height: 900px; flex: none; }
+
+    .status-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .status-pill.opt { background: #d9f5ee; color: #14735c; }
+    .status-pill.live { background: #fde8e8; color: #bf2e2e; }
+
+    /* Login Card */
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-glass);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .vp-h5 .login-card { max-width: 353px; }
+    .mode-live .login-card {
+      max-width: 400px;
+      padding: 22px 18px 20px;
+      gap: 12px;
+    }
+    .vp-h5.mode-live .login-card { max-width: 340px; }
+
+    .logo-wrap { margin-bottom: 4px; }
+
+    .input-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-live .input-row { gap: 4px; }
+
+    .input-pill {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 6px 0 14px;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .input-pill:focus-within {
+      border-color: var(--mint);
+      background: rgba(14, 18, 17, 0.9);
+    }
+    .input-pill input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      text-align: left;
+      text-overflow: ellipsis;
+    }
+    .mode-live .input-pill {
+      height: 36px;
+      border-radius: 18px;
+      padding: 0 10px;
+      background: #e8f0fe;
+      border-color: transparent;
+    }
+    .mode-live .input-pill svg { color: #ffffff; opacity: 0.9; }
+    .mode-live .input-pill input {
+      text-align: center;
+      font-size: 16px;
+      color: #111827;
+    }
+
+    .eye-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #cfe4e3;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mode-live .eye-btn { width: 16px; height: 16px; }
+
+    .save-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 6px;
+      font-size: 13px;
+      color: var(--text-white);
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .save-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-aa);
+      cursor: pointer;
+    }
+    .mode-live .save-label {
+      height: 16px;
+      padding: 0;
+      gap: 3px;
+      font-size: 12px;
+      color: #cccccc;
+    }
+    .mode-live .save-label input { width: 14px; height: 14px; }
+
+    .msg-slot {
+      width: 100%;
+      padding: 0 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--mint);
+      min-height: 18px;
+    }
+    .msg-slot.error { color: var(--error); font-weight: 500; }
+
+    .cta-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 22px;
+      border: 1px solid rgba(92, 203, 192, 0.65);
+      background: var(--primary-aa);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+    .mode-live .cta-btn {
+      height: 31px;
+      border-radius: 16px;
+      background: var(--primary-live);
+      border-color: #ccc;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mobile-switch {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .mode-live .mobile-switch { height: 19px; padding: 0; }
+
+    .lang-select {
+      height: 44px;
+      min-width: 128px;
+      max-width: 180px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #dcdfe6;
+      background: #ffffff;
+      color: #2c3332;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .mode-live .lang-select {
+      height: 28px;
+      width: 120px;
+      border-radius: 4px;
+      color: #606266;
+    }
+
+    .version {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 44px Hitbox Inspector Overlay */
+    .show-hitboxes .hit-target {
+      outline: 2px dashed #5ccbc0 !important;
+      outline-offset: 1px;
+    }
+    .mode-live.show-hitboxes .hit-target {
+      outline: 2px dashed #ff4d4f !important;
+      background-color: rgba(255, 77, 79, 0.12) !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="pilot-bar">
+    <div class="pilot-title">
+      <span>⚡ SPG 3.0 Step 4 單點互動原型</span>
+      <span style="font-weight:400;color:#94a6a1;">#/Login (design.md + 極端假資料)</span>
+    </div>
+    <div class="pilot-groups">
+      <div class="btn-group" id="vpGroup">
+        <button class="p-btn active" data-vp="vp-1440">Web 1440×900</button>
+        <button class="p-btn" data-vp="vp-1280">Web 1280</button>
+        <button class="p-btn" data-vp="vp-h5">H5 393×852</button>
+      </div>
+      <div class="btn-group" id="modeGroup">
+        <button class="p-btn active" data-mode="opt">AI 優化版 (44px+AA)</button>
+        <button class="p-btn warn" data-mode="live">現況基準 (31px)</button>
+      </div>
+      <div class="btn-group" id="mockGroup">
+        <button class="p-btn active" data-mock="normal">正常</button>
+        <button class="p-btn" data-mock="extreme_long">極端長帳號</button>
+        <button class="p-btn" data-mock="empty_error">空白錯誤</button>
+        <button class="p-btn" data-mock="locked_error">帳號鎖定</button>
+      </div>
+      <button class="p-btn" id="hitboxBtn" style="border:1px solid #2b3a37;background:#0b1110;">熱區檢查線</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <section class="viewport-frame vp-1440" id="stage">
+      <div class="status-pill opt" id="statusPill">AI 優化版 · 44px 熱區 + 左對齊 + WCAG AA (4.93:1)</div>
+
+      <form class="login-card" id="loginForm" novalidate>
+        <div class="logo-wrap" aria-label="SUPER">
+          <svg width="112" height="72" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29 4H83L97 20L76 33H47L59 20H35L29 4Z" fill="#FFFFFF"/>
+            <path d="M15 20L29 4L40 17L32 24H74L56 54L15 20Z" fill="#FFFFFF" fill-opacity="0.92"/>
+            <path d="M56 54L36 34H77L92 22L97 20L56 54Z" fill="#00C472"/>
+            <path d="M34 34L56 54L73 34H34Z" fill="#00B065"/>
+            <text x="56" y="69" text-anchor="middle" fill="#00C472" font-family="Inter, sans-serif" font-size="14" font-weight="800" font-style="italic" letter-spacing="2">SUPER</text>
+          </svg>
+        </div>
+
+        <div class="input-row">
+          <div class="input-pill hit-target">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#B4E2DD" stroke-width="1.8"/><path d="M4 20c0-3.866 3.582-6 8-6s8 2.134 8 6" stroke="#B4E2DD" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="accInput" type="text" placeholder="帳號" value="a117678" aria-label="帳號" />
+          </div>
+          <label class="save-label hit-target">
+            <input id="saveAcc" type="checkbox" checked />
+            <span>儲存</span>
+          </label>
+        </div>
+
+        <div class="input-row">
+          <div class="input-pill hit-target">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#B4E2DD" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#B4E2DD" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="pwdInput" type="password" placeholder="密碼" value="12345678" aria-label="密碼" />
+            <button type="button" class="eye-btn hit-target" id="eyeBtn" aria-label="切換顯示密碼">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="#CFE4E3" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" stroke="#CFE4E3" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+          <label class="save-label hit-target">
+            <input id="savePwd" type="checkbox" checked />
+            <span>儲存</span>
+          </label>
+        </div>
+
+        <div class="msg-slot" id="msgSlot">✓ 格式驗證與長帳號防溢位已啟用</div>
+
+        <button type="submit" class="cta-btn hit-target" id="submitBtn">會員登入</button>
+      </form>
+
+      <div class="footer-row">
+        <button type="button" class="mobile-switch hit-target" id="mobileSwitchBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2" stroke="#CFE4E3" stroke-width="1.8"/><circle cx="12" cy="18" r="1" fill="#CFE4E3"/></svg>
+          <span>切換至手機版</span>
+        </button>
+        <select class="lang-select hit-target" id="langSelect" aria-label="語系選擇">
+          <option value="繁體中文">繁體中文</option>
+          <option value="English">English</option>
+          <option value="Tiếng Việt (極長語系選項名稱測試)">Tiếng Việt (極長語系選項名稱測試)</option>
+        </select>
+      </div>
+
+      <div class="version">2.4.9.12(20261125) - 20260713</div>
+    </section>
+  </main>
+
+  <script>
+    const MOCKS = {
+      normal: {
+        account: "a117678",
+        password: "••••••••",
+        saveAcc: true,
+        savePwd: true,
+        lang: "繁體中文",
+        error: false,
+        msg: "✓ 格式驗證與長帳號防溢位已啟用"
+      },
+      extreme_long: {
+        account: "super_vip_enterprise_test_account_20261126_overflow_check_001",
+        password: "LongPassword!@#2026_ExtremeLengthTest",
+        saveAcc: true,
+        savePwd: false,
+        lang: "Tiếng Việt (極長語系選項名稱測試)",
+        error: false,
+        msg: "ℹ 已啟用單行 ellipsis 截斷保護，長帳號不擠壓右側「儲存」熱區"
+      },
+      empty_error: {
+        account: "",
+        password: "",
+        saveAcc: false,
+        savePwd: false,
+        lang: "繁體中文",
+        error: true,
+        msg: "⚠ 請輸入會員帳號與密碼（不可空白送出）"
+      },
+      locked_error: {
+        account: "a117678_locked",
+        password: "wrongpassword",
+        saveAcc: true,
+        savePwd: false,
+        lang: "English",
+        error: true,
+        msg: "⚠ 密碼連續錯誤已達上限（5/5），帳號暫時鎖定 15 分鐘"
+      }
+    };
+
+    const stage = document.getElementById("stage");
+    const statusPill = document.getElementById("statusPill");
+    const accInput = document.getElementById("accInput");
+    const pwdInput = document.getElementById("pwdInput");
+    const saveAcc = document.getElementById("saveAcc");
+    const savePwd = document.getElementById("savePwd");
+    const langSelect = document.getElementById("langSelect");
+    const msgSlot = document.getElementById("msgSlot");
+
+    function bindToggle(groupId, onSelect) {
+      const group = document.getElementById(groupId);
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        group.querySelectorAll(".p-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        onSelect(btn);
+      });
+    }
+
+    bindToggle("vpGroup", (btn) => {
+      stage.classList.remove("vp-h5", "vp-1280", "vp-1440");
+      stage.classList.add(btn.dataset.vp);
+    });
+
+    bindToggle("modeGroup", (btn) => {
+      const isLive = btn.dataset.mode === "live";
+      stage.classList.toggle("mode-live", isLive);
+      statusPill.className = "status-pill " + (isLive ? "live" : "opt");
+      statusPill.textContent = isLive
+        ? "現況基準 · supers168.com/#/Login (31px 按鈕 / 16px 勾選框 / 置中游標)"
+        : "AI 優化版 · 44px 熱區 + 左對齊 + WCAG AA (4.93:1)";
+    });
+
+    bindToggle("mockGroup", (btn) => {
+      const m = MOCKS[btn.dataset.mock];
+      accInput.value = m.account;
+      pwdInput.value = m.password;
+      saveAcc.checked = m.saveAcc;
+      savePwd.checked = m.savePwd;
+      langSelect.value = m.lang;
+      msgSlot.textContent = m.msg;
+      msgSlot.classList.toggle("error", m.error);
+    });
+
+    document.getElementById("hitboxBtn").addEventListener("click", (e) => {
+      e.target.classList.toggle("active");
+      stage.classList.toggle("show-hitboxes");
+    });
+
+    document.getElementById("eyeBtn").addEventListener("click", () => {
+      pwdInput.type = pwdInput.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!accInput.value.trim() || !pwdInput.value.trim()) {
+        msgSlot.textContent = "⚠ 請輸入會員帳號與密碼（不可空白送出）";
+        msgSlot.classList.add("error");
+      } else {
+        msgSlot.textContent = `✓ 已通過前端驗證，模擬送出登入（帳號：${accInput.value.trim()}）`;
+        msgSlot.classList.remove("error");
+      }
+    });
+  </script>
+</body>
+</html>

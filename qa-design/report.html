@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 5 Design QA 完整報告 — SUPER 登入頁（Figma vs 預覽網頁 vs 線上站）</title>
+  <style>
+    :root {
+      --bg: #f3f6f6;
+      --card: #ffffff;
+      --border: #d9e2e1;
+      --text: #1c2624;
+      --muted: #5a6966;
+      --teal: #1d7a63;
+      --teal-bg: #e5f5f0;
+      --red: #c81e1e;
+      --red-bg: #fde8e8;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 24px 64px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1400px; margin: 0 auto; }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 { font-size: 21px; color: #111d1b; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    code {
+      background: #edf2f1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+    .kpi-val.warn { color: var(--amber); }
+    .kpi-val.err { color: var(--red); }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { font-size: 17px; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill.ok { background: var(--teal-bg); color: var(--teal); }
+    .pill.bug { background: var(--red-bg); color: var(--red); }
+    .pill.drift { background: var(--amber-bg); color: var(--amber); }
+    .pill.info { background: var(--blue-bg); color: var(--blue); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .shot-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111615;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-head {
+      background: #eef3f2;
+      color: #212c2a;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .shot-img {
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 260px;
+    }
+    .shot-img img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef3f2; font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcfc; }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--teal);
+      background: var(--teal-bg);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Step 5 · Design QA 三欄比對與無障礙檢測報告</h1>
+        <p class="sub">工具鏈：<code>Playwright</code> + <code>@axe-core/playwright</code> + <code>pixelmatch</code> + 紅框 Diff｜對象：Figma <code>7385:42</code> × 預覽網頁 <code>http://127.0.0.1:8765/</code> × 線上站 <code>supers168.com/#/Login</code></p>
+      </div>
+      <div>
+        <span class="pill ok">像素還原度 99.56%</span>
+        <span class="pill ok">預覽站 axe-core 0 違規</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">0.44%</div>
+        <div class="kpi-lbl">Figma 優化版 vs 預覽網頁像素差異（5,646 / 1,296,000 px）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0 / 22</div>
+        <div class="kpi-lbl">預覽網頁 axe-core 違規數 / 通過項（原線上站為 2 違規）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0 處</div>
+        <div class="kpi-lbl">三斷點（1440 / 1280 / 393）橫向溢位捲軸</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val warn">10 個</div>
+        <div class="kpi-lbl">&lt; 44px 熱區待下輪優化（本輪依需求暫維持線上尺寸）</div>
+      </div>
+    </section>
+
+    <!-- Section 1: 3-Column Pixel Diff -->
+    <section class="card">
+      <div class="card-head">
+        <h2>① 三欄視覺回歸比對（Figma AI 優化版 <code>7385:42</code> vs 轉碼預覽網頁 `1440×900`）</h2>
+        <div>
+          <span class="pill ok">Acceptable: 0.44% (pixelmatch)</span>
+          <span class="pill info">紅框僅標記 0.59% 抗鋸齒微差</span>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="shot-box">
+          <div class="shot-head"><span>① Figma 設計稿 (7385:42)</span><span>1440×900</span></div>
+          <div class="shot-img"><img src="./assets/figma-opt-1440.png" alt="Figma 7385:42" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>② 轉碼預覽網頁實測</span><span>1440×900</span></div>
+          <div class="shot-img"><img src="./assets/web-opt-1440x900.png" alt="Web Preview 1440x900" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>③ 紅框 Diff 疊圖</span><span>0.44% 差異</span></div>
+          <div class="shot-img"><img src="./assets/bbox-diff-opt-1440.png" alt="Diff Overlay" /></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>AI 語意判讀（<code>Acceptable</code>）：</strong> `pixelmatch` 實測差異僅 <strong>0.44%</strong>，全畫面結構、毛玻璃卡片、同心圓 <code>28×28</code> 輸入框圖示、<code>儲存</code> 垂直置中（<code>0px</code> 偏移，<code>8px</code> 間距）皆 1:1 對齊。紅框標記全數屬於跨平台字型渲染微差（macOS Chrome vs Figma）與 1px 反鋸齒，無任何跑版或裁切 Bug。
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Breakpoints -->
+    <section class="card">
+      <div class="card-head">
+        <h2>② 多斷點 RWD 實機截圖驗證（<code>1440×900</code> / <code>1280×800</code> / <code>393×852</code>）</h2>
+        <span class="pill ok">三斷點 overflowX = false</span>
+      </div>
+      <div class="grid-3">
+        <div class="shot-box">
+          <div class="shot-head"><span>Web 桌機 1440×900</span><span>scrollW = 1440</span></div>
+          <div class="shot-img"><img src="./assets/web-opt-1440x900.png" alt="1440x900" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>Laptop 筆電 1280×800</span><span>scrollW = 1280</span></div>
+          <div class="shot-img"><img src="./assets/web-opt-1280x800.png" alt="1280x800" /></div>
+        </div>
+        <div class="shot-box">
+          <div class="shot-head"><span>H5 手機 393×852</span><span>scrollW = 393</span></div>
+          <div class="shot-img"><img src="./assets/web-opt-393x852.png" alt="393x852" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: axe-core & Touch Target Table -->
+    <section class="card">
+      <div class="card-head">
+        <h2>③ <code>axe-core</code> 無障礙掃描 ＆ <code>44px</code> 熱區稽核清單（預覽網頁 vs 原線上站）</h2>
+        <div>
+          <span class="pill bug">線上站：2 項 axe 違規</span>
+          <span class="pill ok">預覽站：0 項 axe 違規</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">檢測項目 / 位置</th>
+            <th style="width:12%;">AI 分類</th>
+            <th style="width:28%;">實測數據（<code>axe-core</code> &amp; 尺寸量測）</th>
+            <th style="width:28%;">現況與建議處置</th>
+            <th style="width:12%;">狀態</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>「儲存」勾選框＋輸入框 Icon 置中</strong><br/><code>.save-check</code> / <code>.input-leading-icon</code></td>
+            <td><span class="pill ok">Acceptable</span></td>
+            <td>預覽網頁實測：<code>.input-shell</code> 垂直中心 <code>429.88 / 481.88</code>，勾選框與 <code>28×28</code> 圖示 <code>0px</code> 偏移。</td>
+            <td>已依本輪需求完成對齊與同心圓置中修正。</td>
+            <td><strong>已修復通過</strong></td>
+          </tr>
+          <tr>
+            <td><strong>原線上站圖片缺替代文字 (<code>image-alt</code>)</strong><br/><code>.login-logo</code> / <code>.input-icon</code> / <code>.mobile-icon</code></td>
+            <td><span class="pill bug">Bug (Critical)</span></td>
+            <td>線上站 <code>axe-core</code> 報出 <strong>4 處 critical 違規</strong>；預覽網頁已補齊 <code>alt="SUPER"</code> 與裝飾性 <code>alt=""</code>（<code>0 違規</code>）。</td>
+            <td>建議同步於線上版 Vue 模板補上 <code>alt</code> 屬性。</td>
+            <td><strong>預覽已修 / 線上待補</strong></td>
+          </tr>
+          <tr>
+            <td><strong>原線上站按鈕與副文對比不足 (<code>color-contrast</code>)</strong><br/><code>button.login-submit</code> / <code>.save</code> / <code>.version</code></td>
+            <td><span class="pill bug">Bug (Serious)</span></td>
+            <td>線上站因無深色底備援（影片未載入時退回白底），<code>axe-core</code> 檢出按鈕對比僅 <code>1.89:1</code>、<code>儲存</code> <code>1.6:1</code>、版本號 <code>2.32:1</code>。</td>
+            <td>預覽網頁已加 <code>#141414</code> 深底備援通過掃描；若要在明亮影片背景上也穩達 AA <code>4.5:1</code>，建議下輪改實心 <code>#277D67</code>。</td>
+            <td><strong>預覽通過 / 下輪可強化</strong></td>
+          </tr>
+          <tr>
+            <td><strong>動態影音全頁 Pixel Diff 假警報</strong><br/><code>supers168.com/#/Login</code></td>
+            <td><span class="pill drift">Drift / Noise</span></td>
+            <td><code>worldcup2026.mp4</code> 不同影格造成 <code>pixel_diff</code> 高達 <code>95.22%</code> 差異，但實際卡片結構一致。</td>
+            <td>依簡報 Slide 10 原則過濾動態影片雜訊，以同靜態背景版（<code>0.44%</code>）作為回歸基準。</td>
+            <td><strong>AI 已過濾</strong></td>
+          </tr>
+          <tr>
+            <td><strong>互動元素觸控熱區 &lt; 44px</strong><br/>CTA / 輸入框 / 眼睛鈕 / 語系</td>
+            <td><span class="pill drift">Deferred</span></td>
+            <td>實測 <code>10</code> 個元件高度低於 44px：按鈕 <code>31px</code>、輸入框 <code>36px</code>、眼睛鈕 <code>16×16px</code>、<code>儲存</code> <code>36px</code>、語系下拉 <code>26px</code>、<code>切換至手機版</code> <code>19.25px</code>。</td>
+            <td>本輪依您指令先維持線上尺寸；建議進入手機版打磨時依 <code>design.md</code> 全面提升至 <code>>= 44×44px</code>。</td>
+            <td><strong>下輪排入優化</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

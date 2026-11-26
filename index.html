@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 設計工作流實測成果總覽 — SUPER 登入頁</title>
+  <style>
+    :root {
+      --bg: #f3f6f6;
+      --card: #ffffff;
+      --border: #d9e2e1;
+      --text: #1c2624;
+      --muted: #5a6966;
+      --teal: #1d7a63;
+      --teal-soft: #e5f5f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .sub { font-size: 14px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    a.card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .card h2 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">AI 導入設計工作流 · 單頁實測成果</div>
+      <h1>SUPER 會員登入頁（1440×900 實景擷取 → 優化 → Design QA）</h1>
+      <p class="sub">依據《AI 導入設計工作流實戰提案》簡報流程，完成從線上擷取、Figma 調整、設計轉碼到純視覺回歸 QA 的單頁完整驗證。</p>
+    </section>
+
+    <section class="grid">
+      <a class="card" href="./qa-design/visual-qa-report.html">
+        <div class="card-tag">STEP 5 · 推薦簡報附圖連結</div>
+        <h2>純視覺＆排版 Design QA 報告</h2>
+        <p>三欄 Pixel Diff 疊圖（99.56% 還原度）、1440 / 1280 / 393 多斷點截圖與元件垂直置中對齊驗證（不含無障礙與熱區檢測）。</p>
+      </a>
+
+      <a class="card" href="./web-preview/">
+        <div class="card-tag">STEP 4 / 6 · FIGMA DESIGN TO CODE</div>
+        <h2>AI 優化版登入頁（1440×900 可互動預覽）</h2>
+        <p>由 Figma 優化版設計稿直接轉碼產出，修復「儲存」勾選框跑位與輸入框圖示同心圓置中，支援密碼顯示切換與多語系切換。</p>
+      </a>
+
+      <a class="card" href="./login-prototype.html">
+        <div class="card-tag">STEP 4 · 極端假資料互動原型</div>
+        <h2>多斷點與極端狀態切換原型</h2>
+        <p>可即時切換 Web 1440 / 1280 / H5 393、對照現況基準 vs 優化版，並測試超長帳號與錯誤提示情境。</p>
+      </a>
+
+      <a class="card" href="https://www.figma.com/design/5j6pYFhIsj4XDm02QGlSzB?node-id=7368-86086" target="_blank" rel="noopener">
+        <div class="card-tag">FIGMA 設計來源（需檔案權限）</div>
+        <h2>整合 會員端 3.0 -Layout- 新實測分頁</h2>
+        <p>包含 1:1 線上擷取基準（7380:2）、AI 優化版（7385:42）與複製留存的 5-1-1 參考畫面。</p>
+      </a>
+    </section>
+  </div>
+</body>
+</html>

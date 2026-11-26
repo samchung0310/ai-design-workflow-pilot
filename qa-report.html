@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 5 AI 畫面 QA 三欄報告 — SPG 會員端 3.0 實測</title>
+  <style>
+    :root {
+      --bg: #f4f7f7;
+      --card: #ffffff;
+      --border: #dce5e4;
+      --text: #1f2928;
+      --muted: #5c6b68;
+      --teal: #277d67;
+      --teal-soft: #e6f4f1;
+      --red: #c81e1e;
+      --red-soft: #fde8e8;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 24px 60px;
+      line-height: 1.55;
+    }
+    .container { max-width: 1380px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 { font-size: 22px; color: #142220; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .kpi-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 135px;
+    }
+    .kpi .num { font-size: 20px; font-weight: 700; color: var(--teal); }
+    .kpi.warn .num { color: var(--red); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { font-size: 17px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill.bug { background: var(--red-soft); color: var(--red); }
+    .pill.drift { background: var(--amber-soft); color: var(--amber); }
+    .pill.ok { background: var(--teal-soft); color: var(--teal); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr; } }
+    .col-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+    .col-title {
+      background: #eef3f2;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2c3332;
+      display: flex;
+      justify-content: space-between;
+    }
+    .col-img {
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #101615;
+      min-height: 360px;
+    }
+    .col-img img {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eef3f2; font-weight: 700; color: #24312f; }
+    tr:nth-child(even) td { background: #fafcfc; }
+    code {
+      background: #edf2f1;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-left: 4px solid var(--teal);
+      background: var(--teal-soft);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Step 5 · AI 畫面 QA 三欄比對報告（設計稿 vs. 測試站）</h1>
+        <p class="sub">比對對象：<code>整合 會員端 3.0 -Layout-</code> (新分頁 <code>7368:86086</code>) × 線上站 <code>supers168.com/#/Login</code> &amp; <code>st.supers168.com/desktop-hall</code></p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi warn"><div class="num">8 項</div><div class="lbl">Login &lt; 44px 熱區缺口</div></div>
+        <div class="kpi warn"><div class="num">2 處</div><div class="lbl">跨端 Drift (切換版本/登出)</div></div>
+        <div class="kpi"><div class="num">100%</div><div class="lbl">AI 優化版達標率 (44px+AA)</div></div>
+      </div>
+    </header>
+
+    <!-- Pair 1: Login -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>比對組 01 · 會員登入牆 (<code>#/Login</code>)</h2>
+        <div>
+          <span class="pill bug">Bug: 8 元件熱區 &lt; 44px</span>
+          <span class="pill drift">Pixel Diff: 60.44% (含背景影片與比例差異)</span>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="col-box">
+          <div class="col-title"><span>① Figma AI 優化設計稿 (SSOT)</span><span>393×852</span></div>
+          <div class="col-img"><img src="./assets/figma-login-opt.png" alt="Figma Login Optimized" /></div>
+        </div>
+        <div class="col-box">
+          <div class="col-title"><span>② 線上實測截圖 (supers168.com)</span><span>706×773</span></div>
+          <div class="col-img"><img src="./assets/live-login.png" alt="Live Login Screenshot" /></div>
+        </div>
+        <div class="col-box">
+          <div class="col-title"><span>③ 像素紅框 Diff 疊圖</span><span>3 差異區塊</span></div>
+          <div class="col-img"><img src="./assets/diff-login.png" alt="Login Pixel Diff" /></div>
+        </div>
+      </div>
+      <div class="note">
+        <strong>AI 語意過濾結論：</strong> 60.44% 像素差異主因來自線上站背景 <code>worldcup2026.mp4</code> 動態影片及截圖視窗寬度差異（屬 <em>Acceptable</em> 環境差異）；真正須修繕的 <strong>Bug</strong> 為按鈕高度 <code>30.69px</code>、輸入框 <code>36px</code>、勾選框 <code>16×13px</code>、眼睛鈕 <code>16×16px</code> 及 CTA 半透明低對比度。
+      </div>
+    </section>
+
+    <!-- Pair 2: Member Menu 5-1-1 -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>比對組 02 · 登入後會員側邊選單 (<code>5-1-1 側邊欄位</code>)</h2>
+        <div>
+          <span class="pill bug">Bug: 窄視窗右側裁切 / 次文字對比 3.65:1</span>
+          <span class="pill drift">Drift: 線上新增「切換版本 / 登出」</span>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="col-box">
+          <div class="col-title"><span>① Figma 設計稿 (5-1-1 複製留存)</span><span>1920×1080</span></div>
+          <div class="col-img"><img src="./assets/figma-menu-511.png" alt="Figma 5-1-1 Menu" /></div>
+        </div>
+        <div class="col-box">
+          <div class="col-title"><span>② 線上實測截圖 (st.supers168.com)</span><span>desktop-hall</span></div>
+          <div class="col-img"><img src="./assets/live-menu.png" alt="Live Member Menu" /></div>
+        </div>
+        <div class="col-box">
+          <div class="col-title"><span>③ 像素紅框 Diff 疊圖</span><span>55.54%</span></div>
+          <div class="col-img"><img src="./assets/diff-menu.png" alt="Menu Pixel Diff" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actionable RD Issue List -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>AI 產出 · RD 修繕與設計同步清單 (對應簡報 Slide 9 格式)</h2>
+        <span class="pill ok">已依 P0 / P1 / Drift 分級</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">發現問題 (位置)</th>
+            <th style="width:12%;">AI 分類</th>
+            <th style="width:28%;">實測數據與規範比對</th>
+            <th style="width:30%;">AI 建議修正方式</th>
+            <th style="width:12%;">優先級</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>登入頁 CTA 按鈕高度與對比不足</strong><br/><code>button.login-submit</code></td>
+            <td><span class="pill bug">Bug</span></td>
+            <td>實測高僅 <code>30.69px</code>（低於 <code>44px</code> 門檻）；底色 <code>rgba(56,166,136,0.6)</code> 疊在動態背景上可讀性不穩。</td>
+            <td>改為實心 <code>#277D67</code>（WCAG AA 4.93:1）並將高度提升至 <code>44px</code>、<code>border-radius: 22px</code>。</td>
+            <td><strong>P1（熱區＋對比）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>帳號/密碼輸入框＋儲存勾選框過小且文字置中</strong><br/><code>input.text-input</code> / <code>.save</code></td>
+            <td><span class="pill bug">Bug</span></td>
+            <td>輸入框高 <code>36px</code>、眼睛鈕 <code>16×16px</code>、儲存勾選框 <code>16×13px</code>；文字置中易與游標重疊。</td>
+            <td>輸入框調高至 <code>44px</code> 並改靠左對齊（<code>padding-left: 14px</code>）；眼睛鈕與「儲存」標籤包裹 <code>44×44px</code> 點擊區。</td>
+            <td><strong>P1（互動細節）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>語系選單與「切換至手機版」熱區不足</strong><br/><code>.el-select--mini</code> / <code>.mobile-mode</code></td>
+            <td><span class="pill bug">Bug</span></td>
+            <td>實測高度分別為 <code>28px</code> 與 <code>19.25px</code>，手機觸控易誤觸。</td>
+            <td>改用 <code>44px</code> 高度與適當水平內距，並確保長語系名稱不破版。</td>
+            <td><strong>P1（H5 體驗）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>窄螢幕下會員選單右側溢位裁切</strong><br/><code>st.supers168.com/desktop-hall</code></td>
+            <td><span class="pill bug">Bug</span></td>
+            <td>選單固定寬 <code>363px</code> 在較窄視窗下向右溢出，裁切「切換版本」與「色彩設定」開關。</td>
+            <td>加上 <code>max-width: calc(100vw - 24px)</code> 與 <code>right: 12px</code> 安全邊距。</td>
+            <td><strong>P0（版面裁切）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Figma 缺少登入頁 &amp; 會員選單新增「切換版本 / 登出」</strong><br/><code>5-1-1 側邊欄位</code></td>
+            <td><span class="pill drift">Drift</span></td>
+            <td>《整合 會員端 3.0 -Layout-》未收錄 <code>#/Login</code>，且 <code>5-1-1</code> 設計稿尚無線上版新增的「切換版本／登出」及「我的最愛 vs 已收藏」同步。</td>
+            <td>已於新分頁 <code>7368:86086</code> 補齊 Login 設計基準與優化稿；建議同步更新 <code>5-1-1</code> 選單與文案對照。</td>
+            <td><strong>P1（雙向同步）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>會員選單帳號副標對比偏低</strong><br/><code>帳號｜a117678</code></td>
+            <td><span class="pill bug">Bug</span></td>
+            <td>文字色 <code>#7C8885</code> 配白底 <code>#FFFFFF</code> 對比度約 <code>3.65:1</code>（低於 AA 4.5:1）。</td>
+            <td>建議於 <code>design.md</code> 將淺色模式 <code>b3</code> 調整為 <code>#55615E</code>（對比度 &gt; 5.8:1）。</td>
+            <td><strong>P2（無障礙）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

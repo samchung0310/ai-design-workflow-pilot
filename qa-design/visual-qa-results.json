@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-11-26T09:10:14.399Z",
+  "mode": "Visual & Layout QA Only (No axe-core, No 44px hotspot)",
+  "url": "http://127.0.0.1:8765/",
+  "breakpoints": {
+    "1440x900": {
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflowX": false,
+      "card": {
+        "x": 520,
+        "y": 267.88,
+        "w": 400,
+        "h": 295,
+        "cy": 415.38
+      },
+      "btn": {
+        "x": 561.77,
+        "y": 515.88,
+        "w": 316.47,
+        "h": 31,
+        "cy": 531.38
+      },
+      "langSingleLine": true,
+      "brokenImages": 0,
+      "totalImages": 9,
+      "alignChecks": [
+        {
+          "name": "帳號欄 ↔ 儲存垂直置中",
+          "offsetY": 0,
+          "gapX": 8
+        },
+        {
+          "name": "密碼欄 ↔ 儲存垂直置中",
+          "offsetY": 0,
+          "gapX": 8
+        },
+        {
+          "name": "帳號 Icon 垂直置中",
+          "offsetY": 0
+        },
+        {
+          "name": "密碼鎖頭 Icon 垂直置中",
+          "offsetY": 0
+        },
+        {
+          "name": "密碼眼睛 Icon 垂直置中",
+          "offsetY": 0
+        }
+      ],
+      "failedRequests": 0
+    },
+    "1280x800": {
+      "scrollW": 1280,
+      "clientW": 1280,
+      "overflowX": false,
+      "card": {
+        "x": 440,
+        "y": 217.88,
+        "w": 400,
+        "h": 295,
+        "cy": 365.38
+      },
+      "btn": {
+        "x": 481.77,
+        "y": 465.88,
+        "w": 316.47,
+        "h": 31,
+        "cy": 481.38
+      },
+      "langSingleLine": true,
+      "brokenImages": 0,
+      "totalImages": 9,
+      "alignChecks": [
+        {
+          "name": "帳號欄 ↔ 儲存垂直置中",
+          "offsetY": 0,
+          "gapX": 8
+        },
+        {
+          "name": "密碼欄 ↔ 儲存垂直置中",
+          "offsetY": 0,
+          "gapX": 8
+        },
+        {
+          "name": "帳號 Icon 垂直置中",
+          "offsetY": 0
+        },
+        {
+          "name": "密碼鎖頭 Icon 垂直置中",
+          "offsetY": 0
+        },
+        {
+          "name": "密碼眼睛 Icon 垂直置中",
+          "offsetY": 0
+        }
+      ],
+      "failedRequests": 0
+    },
+    "393x852": {
+      "scrollW": 393,
+      "clientW": 393,
+      "overflowX": false,
+      "card": {
+        "x": 12,
+        "y": 243.88,
+        "w": 369,
+        "h": 295,
+        "cy": 391.38
+      },
+      "btn": {
+        "x": 38.27,
+        "y": 491.88,
+        "w": 316.47,
+        "h": 31,
+        "cy": 507.38
+      },
+      "langSingleLine": true,
+      "brokenImages": 0,
+      "totalImages": 9,
+      "alignChecks": [
+        {
+          "name": "帳號欄 ↔ 儲存垂直置中",
+          "offsetY": 0,
+          "gapX": 8
+        },
+        {
+          "name": "密碼欄 ↔ 儲存垂直置中",
+          "offsetY": 0,
+          "gapX": 8
+        },
+        {
+          "name": "帳號 Icon 垂直置中",
+          "offsetY": 0
+        },
+        {
+          "name": "密碼鎖頭 Icon 垂直置中",
+          "offsetY": 0
+        },
+        {
+          "name": "密碼眼睛 Icon 垂直置中",
+          "offsetY": 0
+        }
+      ],
+      "failedRequests": 0
+    }
+  },
+  "pixelDiff": {
+    "width": 1440,
+    "height": 900,
+    "totalPixels": 1296000,
+    "diffPixels": 5646,
+    "diffPercentage": 0.44,
+    "matchPercentage": 99.56
+  }
+}

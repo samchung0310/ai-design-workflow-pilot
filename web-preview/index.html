@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER 會員登入 — AI 優化版預覽</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: #141414;
+      color: #ffffff;
+    }
+
+    .login-page {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    /* Background Stadium Image + Dark Overlay */
+    .bg-media {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Main Content Stack */
+    .login-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* Frosted Glass Card (400px) */
+    .login-card {
+      width: 400px;
+      max-width: calc(100vw - 24px);
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      width: 147.563px;
+      height: 120px;
+      max-height: 120px;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .login-form {
+      width: 368px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* Input + "儲存" Row (AI Fixed Alignment: center-aligned, 8px gap) */
+    .field-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .input-shell {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 36px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid #444444;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-shell.account-shell {
+      border-color: #222222;
+    }
+
+    .input-shell:hover,
+    .input-shell:focus-within {
+      background: rgba(0, 0, 0, 0.65);
+      border-color: #38a688;
+    }
+
+    .input-leading-icon {
+      position: absolute;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0 40px;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .text-input::placeholder {
+      color: #cccccc;
+    }
+
+    /* Prevent Chrome autofill from flashing white background over white icons */
+    .text-input:-webkit-autofill,
+    .text-input:-webkit-autofill:hover,
+    .text-input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #ffffff;
+      -webkit-box-shadow: 0 0 0 1000px rgba(24, 24, 24, 0.92) inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eye-toggle img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .eye-slash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 18px;
+      height: 1.3px;
+      background: #cccccc;
+      border-radius: 1px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .eye-toggle.is-visible .eye-slash {
+      opacity: 0;
+    }
+
+    /* Aligned "儲存" Checkbox */
+    .save-check {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .save-check input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .check-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: #38a688;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-box img {
+      width: 10px;
+      height: 10px;
+      display: block;
+    }
+
+    .save-check input:not(:checked) + .check-box {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+    }
+
+    .save-check input:not(:checked) + .check-box img {
+      opacity: 0;
+    }
+
+    .save-check input:focus-visible + .check-box {
+      outline: 2px solid #5ccbc0;
+      outline-offset: 2px;
+    }
+
+    .save-text {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 13px;
+      line-height: 14px;
+      color: #cccccc;
+      white-space: nowrap;
+    }
+
+    .save-check:hover .save-text {
+      color: #ffffff;
+    }
+
+    /* Primary Submit Button (316.47 × 31px) */
+    .login-submit {
+      width: 316.469px;
+      max-width: 100%;
+      height: 31px;
+      padding: 4px;
+      border-radius: 16px;
+      border: 1px solid #cccccc;
+      background: rgba(56, 166, 136, 0.6);
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 20.7px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .login-submit:hover,
+    .login-submit:active {
+      background: #38a688;
+    }
+
+    /* Footer Controls */
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 4px;
+    }
+
+    .mobile-switch {
+      height: 19.25px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: #cccccc;
+      font-size: 15px;
+      line-height: 17.25px;
+      white-space: nowrap;
+    }
+
+    .mobile-switch:hover {
+      color: #ffffff;
+    }
+
+    .mobile-switch img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lang-wrap {
+      position: relative;
+      width: 120px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid #dcdfe6;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      padding: 0 28px 0 15px;
+    }
+
+    .lang-label {
+      color: #606266;
+      font-size: 15px;
+      line-height: 26px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .lang-select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .lang-chevron {
+      position: absolute;
+      right: 10px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      display: block;
+    }
+
+    .version-text {
+      font-size: 15px;
+      line-height: 17.25px;
+      color: #aaaaaa;
+      white-space: nowrap;
+    }
+
+    /* Subtle Toast Feedback */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(20, 28, 27, 0.92);
+      border: 1px solid rgba(56, 166, 136, 0.7);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.is-error {
+      border-color: rgba(240, 82, 82, 0.85);
+      color: #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-page" data-node-id="7385:42">
+    <img class="bg-media" src="./assets/811e8.png" alt="" />
+    <div class="bg-overlay"></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <section class="login-stack">
+      <div class="login-card">
+        <img class="brand-logo" src="./assets/375df.png" alt="SUPER" width="148" height="120" />
+
+        <form class="login-form" id="loginForm" novalidate>
+          <!-- Account Row -->
+          <div class="field-row">
+            <div class="input-shell account-shell">
+              <img class="input-leading-icon" src="./assets/afa24.png" alt="" width="30" height="30" />
+              <input
+                id="accountInput"
+                class="text-input"
+                type="text"
+                value="a117678"
+                placeholder="帳號"
+                aria-label="帳號"
+                autocomplete="username"
+              />
+            </div>
+            <label class="save-check">
+              <input id="saveAccount" type="checkbox" checked />
+              <span class="check-box">
+                <img src="./assets/68669.svg" width="10" height="10" alt="" />
+              </span>
+              <span class="save-text">儲存</span>
+            </label>
+          </div>
+
+          <!-- Password Row -->
+          <div class="field-row">
+            <div class="input-shell">
+              <img class="input-leading-icon" src="./assets/47161.png" alt="" width="30" height="30" />
+              <input
+                id="passwordInput"
+                class="text-input"
+                type="password"
+                value="12345678"
+                placeholder="密碼"
+                aria-label="密碼"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="eye-toggle"
+                id="eyeToggle"
+                aria-label="切換顯示密碼"
+              >
+                <img src="./assets/f078c.png" alt="" width="16" height="16" />
+                <span class="eye-slash" aria-hidden="true"></span>
+              </button>
+            </div>
+            <label class="save-check">
+              <input id="savePassword" type="checkbox" checked />
+              <span class="check-box">
+                <img src="./assets/68669.svg" width="10" height="10" alt="" />
+              </span>
+              <span class="save-text">儲存</span>
+            </label>
+          </div>
+
+          <button type="submit" class="login-submit" id="submitBtn">會員登入</button>
+        </form>
+      </div>
+
+      <div class="footer-controls">
+        <button type="button" class="mobile-switch" id="mobileSwitchBtn">
+          <img src="./assets/6a4a6.png" alt="" width="16" height="16" />
+          <span id="mobileSwitchText">切換至手機版</span>
+        </button>
+
+        <div class="lang-wrap">
+          <span class="lang-label" id="langLabel">繁體中文</span>
+          <select class="lang-select" id="langSelect" aria-label="語言選擇">
+            <option value="zh-TW">繁體中文</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="en">English</option>
+          </select>
+          <img class="lang-chevron" src="./assets/04d19.svg" width="14" height="14" alt="" />
+        </div>
+      </div>
+
+      <p class="version-text">2.4.9.12(20261126) - 20260713</p>
+    </section>
+  </main>
+
+  <script>
+    const i18n = {
+      "zh-TW": {
+        accPh: "帳號",
+        pwdPh: "密碼",
+        save: "儲存",
+        login: "會員登入",
+        mobile: "切換至手機版",
+        emptyErr: "請輸入帳號與密碼",
+        okMsg: (u) => `驗證通過，模擬登入帳號：${u}`
+      },
+      "zh-CN": {
+        accPh: "账号",
+        pwdPh: "密码",
+        save: "保存",
+        login: "会员登录",
+        mobile: "切换至手机版",
+        emptyErr: "请输入账号与密码",
+        okMsg: (u) => `验证通过，模拟登录账号：${u}`
+      },
+      en: {
+        accPh: "Account",
+        pwdPh: "Password",
+        save: "Save",
+        login: "Login",
+        mobile: "Mobile",
+        emptyErr: "Please enter account and password",
+        okMsg: (u) => `Validated! Demo login: ${u}`
+      }
+    };
+
+    const toast = document.getElementById("toast");
+    const accountInput = document.getElementById("accountInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const eyeToggle = document.getElementById("eyeToggle");
+    const submitBtn = document.getElementById("submitBtn");
+    const mobileSwitchBtn = document.getElementById("mobileSwitchBtn");
+    const mobileSwitchText = document.getElementById("mobileSwitchText");
+    const langSelect = document.getElementById("langSelect");
+    const langLabel = document.getElementById("langLabel");
+
+    let toastTimer;
+    function showToast(msg, isError = false) {
+      clearTimeout(toastTimer);
+      toast.textContent = msg;
+      toast.classList.toggle("is-error", isError);
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    eyeToggle.addEventListener("click", () => {
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      eyeToggle.classList.toggle("is-visible", show);
+    });
+
+    langSelect.addEventListener("change", () => {
+      const selectedOpt = langSelect.options[langSelect.selectedIndex];
+      if (selectedOpt) langLabel.textContent = selectedOpt.textContent;
+      const t = i18n[langSelect.value] || i18n["zh-TW"];
+      accountInput.placeholder = t.accPh;
+      passwordInput.placeholder = t.pwdPh;
+      submitBtn.textContent = t.login;
+      mobileSwitchText.textContent = t.mobile;
+      document.querySelectorAll(".save-text").forEach(el => {
+        el.textContent = t.save;
+      });
+    });
+
+    mobileSwitchBtn.addEventListener("click", () => {
+      showToast("已點擊「切換至手機版」（預覽模式）");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = i18n[langSelect.value] || i18n["zh-TW"];
+      const acc = accountInput.value.trim();
+      const pwd = passwordInput.value.trim();
+      if (!acc || !pwd) {
+        showToast(t.emptyErr, true);
+        return;
+      }
+      showToast(t.okMsg(acc));
+    });
+  </script>
+</body>
+</html>
